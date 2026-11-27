@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spidi Costruzioni Srl</title>
+  <title>Impresa edile a Calcio (BG) | Spidi Costruzioni</title>
+  <meta name="description" content="Spidi Costruzioni, impresa edile a Calcio (BG): ristrutturazione di case, spazi commerciali e GDO. Chiamaci al 380 434 5469 per un preventivo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Spidi Costruzioni">
+  <meta property="og:title" content="Impresa edile a Calcio (BG) | Spidi Costruzioni">
+  <meta property="og:description" content="Spidi Costruzioni, impresa edile a Calcio (BG): ristrutturazione di case, spazi commerciali e GDO. Chiamaci al 380 434 5469 per un preventivo.">
   <link rel="icon" type="image/png" href="favicon.png">
   <!-- Caratteri salvati sul sito (nessuna richiesta a Google Fonts) -->
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -1775,7 +1781,71 @@
     body.page-ready .hero-slider-controls {
       animation-play-state: running;
     }
+    /* Il logo non è più un H1: stesso grassetto di prima */
+    .logo-text, .preloader-title {
+      font-weight: bold;
+    }
+
+    /* Riduci movimento (impostazione del telefono o del computer): niente animazioni */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
+  <script type="application/ld+json">
+  {
+    "@type": "GeneralContractor",
+    "name": "Spidi Costruzioni S.r.l.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Viale Aldo Moro, 32",
+      "postalCode": "24054",
+      "addressLocality": "Calcio",
+      "addressRegion": "BG",
+      "addressCountry": "IT"
+    },
+    "telephone": "+39 380 434 5469",
+    "email": "spidicostruzionisrl@gmail.com",
+    "vatID": "IT04352010161",
+    "taxID": "04352010161",
+    "@context": "https://schema.org",
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Edilizia residenziale"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Spazi commerciali"
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Grande Distribuzione Organizzata"
+        }
+      }
+    ]
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Spidi Costruzioni"
+  }
+  </script>
 </head>
 <body>
 
@@ -1783,7 +1853,7 @@
   <div id="preloader" class="preloader">
     <div class="preloader-content">
       <img src="LOGO.png" alt="Spidi Costruzioni" class="preloader-logo">
-      <h2 class="preloader-title">SPIDI COSTRUZIONI<span class="srl">SRL</span></h2>
+      <div class="preloader-title">SPIDI COSTRUZIONI<span class="srl">SRL</span></div>
       <div class="preloader-bar-container">
         <div class="preloader-bar"></div>
       </div>
@@ -1796,9 +1866,9 @@
       <!-- Logo a sinistra (Icona originale non ritagliata + Testo HTML affiancato) -->
       <a href="#" class="logo-container" id="logoLink">
         <img src="LOGO.png" alt="Icona Spidi Costruzioni" class="logo-icon">
-        <h1 class="logo-text">
+        <div class="logo-text">
           SPIDI COSTRUZIONI<span class="srl">SRL</span>
-        </h1>
+        </div>
       </a>
 
       <!-- Gruppo di destra: Menu + Bottone CTA -->
@@ -1883,7 +1953,7 @@
       <div class="hero-content-container">
         <!-- Gruppo di testi e CTA in alto -->
         <div class="hero-text-block">
-          <h2 class="hero-title">Ristrutturazione e<br class="desktop-only-br">riqualificazione di immobili</h2>
+          <h1 class="hero-title">Ristrutturazione e <br class="desktop-only-br">riqualificazione di immobili</h1>
           <p class="hero-subtitle">Edilizia residenziale e spazi commerciali, inclusa la Grande Distribuzione Organizzata (GDO)</p>
           <a href="#contatti" class="hero-btn">
             <span class="roll-text"><span class="roll-text-inner" data-text="Contattaci">Contattaci</span></span>
@@ -2400,6 +2470,24 @@
                   <span class="info-value">380 434 5469</span>
                 </div>
               </a>
+
+              <!-- Email -->
+              <a href="mailto:spidicostruzionisrl@gmail.com" class="info-link-item">
+                <img src="illustrazioni/email.png" alt="" class="info-illustration">
+                <div class="info-text-group">
+                  <span class="info-label">Email</span>
+                  <span class="info-value">spidicostruzionisrl@gmail.com</span>
+                </div>
+              </a>
+
+              <!-- PEC -->
+              <a href="mailto:spidicostruzionisrl@pec.it" class="info-link-item">
+                <img src="illustrazioni/pec.png" alt="" class="info-illustration">
+                <div class="info-text-group">
+                  <span class="info-label">PEC</span>
+                  <span class="info-value">spidicostruzionisrl@pec.it</span>
+                </div>
+              </a>
             </div>
           </div>
 
@@ -2574,7 +2662,7 @@
   <!-- Lenis Smooth Scroll -->
   <script src="js/lenis.min.js"></script>
   <script>
-    const lenis = new Lenis({
+    const lenis = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({
       duration: 1.5, // Scroll più lento e rilassato (premium)
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Curva di animazione fluida
       smooth: true,
@@ -2582,7 +2670,7 @@
     });
 
     function raf(time) {
-      lenis.raf(time);
+      if (lenis) lenis.raf(time);
       requestAnimationFrame(raf);
     }
 
@@ -2596,11 +2684,11 @@
           e.preventDefault();
           const targetElement = document.querySelector(targetId);
           if (targetElement) {
-            lenis.scrollTo(targetElement);
+            if (lenis) lenis.scrollTo(targetElement); else targetElement.scrollIntoView();
           }
         } else {
           e.preventDefault();
-          lenis.scrollTo(0); // Torna in cima
+          if (lenis) lenis.scrollTo(0); else window.scrollTo(0, 0); // Torna in cima
         }
       });
     });

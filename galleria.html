@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Galleria Cantieri | Spidi Costruzioni Srl</title>
+  <title>Foto dei nostri cantieri | Spidi Costruzioni</title>
+  <meta name="description" content="Le foto dei cantieri di Spidi Costruzioni, impresa edile a Calcio (BG). Guarda i lavori e chiamaci al 380 434 5469.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Spidi Costruzioni">
+  <meta property="og:title" content="Foto dei nostri cantieri | Spidi Costruzioni">
+  <meta property="og:description" content="Le foto dei cantieri di Spidi Costruzioni, impresa edile a Calcio (BG). Guarda i lavori e chiamaci al 380 434 5469.">
   <link rel="icon" type="image/png" href="favicon.png">
   
   <!-- Caratteri salvati sul sito (nessuna richiesta a Google Fonts) -->
@@ -672,6 +678,14 @@
       margin-bottom: 50px;
     }
 
+    /* Footer in colonna su tablet e telefono, come nelle altre pagine */
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
     .footer-col-brand {
       display: flex;
       flex-direction: column;
@@ -781,6 +795,21 @@
       color: rgba(255, 255, 255, 0.4);
       margin: 0;
     }
+    /* Il logo non è più un H1: stesso grassetto di prima */
+    .logo-text, .preloader-title {
+      font-weight: bold;
+    }
+
+    /* Riduci movimento (impostazione del telefono o del computer): niente animazioni */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -790,9 +819,9 @@
     <div class="nav-container">
       <a href="spidi-costruzioni.html" class="logo-container">
         <img src="LOGO.png" alt="Icona Spidi Costruzioni" class="logo-icon">
-        <h1 class="logo-text">
+        <div class="logo-text">
           SPIDI COSTRUZIONI<span class="srl">SRL</span>
-        </h1>
+        </div>
       </a>
 
       <!-- Gruppo di destra: Menu + Bottone CTA -->
@@ -859,7 +888,7 @@
         <span class="breadcrumb-separator">/</span>
         <span class="breadcrumb-current">Galleria</span>
       </nav>
-      <h2 class="gallery-hero-title">Galleria Cantieri</h2>
+      <h1 class="gallery-hero-title">Galleria Cantieri</h1>
       <p class="gallery-hero-subtitle">Fotografie reali e in tempo reale dai nostri cantieri edili sul territorio lombardo.</p>
     </div>
   </section>
@@ -954,14 +983,14 @@
 
   <script>
     // Inizializzazione Scorrimento Fluido Lenis
-    const lenis = new Lenis({
+    const lenis = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({
       duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
       smooth: true
     });
     function raf(time) {
-      lenis.raf(time);
+      if (lenis) lenis.raf(time);
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);

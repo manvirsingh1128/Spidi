@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contatti - Spidi Costruzioni S.r.l.</title>
+  <title>Contatti impresa edile a Calcio (BG) | Spidi Costruzioni</title>
+  <meta name="description" content="Contatta Spidi Costruzioni a Calcio (BG): telefono 380 434 5469, email e sede in Viale Aldo Moro 32. Chiamaci per un preventivo.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Spidi Costruzioni">
+  <meta property="og:title" content="Contatti impresa edile a Calcio (BG) | Spidi Costruzioni">
+  <meta property="og:description" content="Contatta Spidi Costruzioni a Calcio (BG): telefono 380 434 5469, email e sede in Viale Aldo Moro 32. Chiamaci per un preventivo.">
   
   <!-- Caratteri salvati sul sito (nessuna richiesta a Google Fonts) -->
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -600,7 +606,41 @@
       margin-top: 40px;
       padding: 28px;
       background-color: #F6F6F4;
-      max-width: 560px;
+      max-width: 620px;
+      display: grid;
+      grid-template-columns: 130px 1fr;
+      gap: 28px;
+      align-items: center;
+      box-sizing: border-box;
+    }
+
+    /* Anteprima della copertina: foglio A4 con angoli arrotondati e bordo sottile */
+    .brochure-cover {
+      display: block;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid rgba(18, 18, 16, 0.12);
+      background: #FFFFFF;
+      transition: transform 0.25s ease;
+    }
+
+    .brochure-cover:hover {
+      transform: translateY(-3px);
+    }
+
+    .brochure-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @media (max-width: 560px) {
+      .brochure-box {
+        grid-template-columns: 1fr;
+      }
+      .brochure-cover {
+        max-width: 160px;
+      }
     }
 
     .brochure-text {
@@ -827,6 +867,21 @@
         margin-left: 2px;
       }
     }
+    /* Il logo non è più un H1: stesso grassetto di prima */
+    .logo-text, .preloader-title {
+      font-weight: bold;
+    }
+
+    /* Riduci movimento (impostazione del telefono o del computer): niente animazioni */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -836,9 +891,9 @@
     <div class="nav-container">
       <a href="spidi-costruzioni.html" class="logo-container">
         <img src="LOGO.png" alt="Icona Spidi Costruzioni" class="logo-icon">
-        <h1 class="logo-text">
+        <div class="logo-text">
           SPIDI COSTRUZIONI<span class="srl">SRL</span>
-        </h1>
+        </div>
       </a>
 
       <!-- Gruppo di destra: Menu + Bottone CTA -->
@@ -905,7 +960,7 @@
         <span class="breadcrumb-separator">/</span>
         <span class="breadcrumb-current">Contatti</span>
       </nav>
-      <h2 class="contacts-hero-title">Contatti</h2>
+      <h1 class="contacts-hero-title">Contatti</h1>
       <p class="contacts-hero-subtitle">Mettiti in contatto con noi. Siamo a tua completa disposizione per informazioni, preventivi e sopralluoghi gratuiti.</p>
     </div>
   </section>
@@ -936,22 +991,43 @@
             <div class="info-box">
               <img src="illustrazioni/telefono.png" alt="" class="info-illustration">
               <div class="info-text-wrapper">
-                <span class="info-label">Telefono ed email</span>
+                <span class="info-label">Telefono</span>
                 <a href="tel:+393804345469" class="info-value">+39 380 434 5469</a>
-                <a href="mailto:spidicostruzionisrl@gmail.com" class="info-value" style="margin-top: 6px;">spidicostruzionisrl@gmail.com</a>
               </div>
             </div>
 
+            <!-- Email -->
+            <div class="info-box">
+              <img src="illustrazioni/email.png" alt="" class="info-illustration">
+              <div class="info-text-wrapper">
+                <span class="info-label">Email</span>
+                <a href="mailto:spidicostruzionisrl@gmail.com" class="info-value">spidicostruzionisrl@gmail.com</a>
+              </div>
+            </div>
+
+            <!-- PEC -->
+            <div class="info-box">
+              <img src="illustrazioni/pec.png" alt="" class="info-illustration">
+              <div class="info-text-wrapper">
+                <span class="info-label">PEC</span>
+                <a href="mailto:spidicostruzionisrl@pec.it" class="info-value">spidicostruzionisrl@pec.it</a>
+              </div>
+            </div>
 
           </div>
 
           <!-- Brochure aziendale in PDF: si apre in una nuova scheda o si scarica -->
           <div class="brochure-box">
-            <span class="info-label">Brochure aziendale</span>
-            <p class="brochure-text">Chi siamo, i servizi, come lavoriamo e alcuni lavori realizzati, in un PDF da sfogliare o stampare.</p>
-            <div class="brochure-actions">
-              <a href="brochure-spidi-costruzioni.pdf" target="_blank" rel="noopener" class="brochure-btn">Apri la brochure</a>
-              <a href="brochure-spidi-costruzioni.pdf" download class="brochure-btn brochure-btn-outline">Scarica PDF</a>
+            <a href="brochure-spidi-costruzioni.pdf" target="_blank" rel="noopener" class="brochure-cover" aria-label="Apri la brochure">
+              <img src="brochure/anteprima-copertina.jpg" alt="Copertina della brochure di Spidi Costruzioni" width="636" height="900">
+            </a>
+            <div class="brochure-body">
+              <span class="info-label">Brochure aziendale</span>
+              <p class="brochure-text">I servizi, le lavorazioni, come lavoriamo e alcuni lavori realizzati, in un PDF da sfogliare o stampare.</p>
+              <div class="brochure-actions">
+                <a href="brochure-spidi-costruzioni.pdf" target="_blank" rel="noopener" class="brochure-btn">Apri la brochure</a>
+                <a href="brochure-spidi-costruzioni.pdf" download class="brochure-btn brochure-btn-outline">Scarica PDF</a>
+              </div>
             </div>
           </div>
         </div>
@@ -1015,7 +1091,7 @@
 
   <script>
     // Inizializzazione Lenis
-    const lenis = new Lenis({
+    const lenis = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
@@ -1028,7 +1104,7 @@
     });
 
     function raf(time) {
-      lenis.raf(time);
+      if (lenis) lenis.raf(time);
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);

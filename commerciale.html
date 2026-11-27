@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spazi Commerciali | Spidi Costruzioni Srl</title>
+  <title>Ristrutturazione negozi e uffici | Spidi Costruzioni</title>
+  <meta name="description" content="Realizzazione e ristrutturazione di negozi, uffici e showroom con Spidi Costruzioni, Calcio (BG). Chiamaci al 380 434 5469.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:site_name" content="Spidi Costruzioni">
+  <meta property="og:title" content="Ristrutturazione negozi e uffici | Spidi Costruzioni">
+  <meta property="og:description" content="Realizzazione e ristrutturazione di negozi, uffici e showroom con Spidi Costruzioni, Calcio (BG). Chiamaci al 380 434 5469.">
   <link rel="icon" type="image/png" href="favicon.png">
   
   <!-- Caratteri salvati sul sito (nessuna richiesta a Google Fonts) -->
@@ -884,7 +890,47 @@
         color: #121210;
       }
     }
+    /* Il logo non è più un H1: stesso grassetto di prima */
+    .logo-text, .preloader-title {
+      font-weight: bold;
+    }
+
+    /* Riduci movimento (impostazione del telefono o del computer): niente animazioni */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Spazi commerciali",
+    "serviceType": "Spazi commerciali",
+    "description": "Realizzazione e allestimento su misura di uffici, showroom e negozi.",
+    "provider": {
+      "@type": "GeneralContractor",
+      "name": "Spidi Costruzioni S.r.l.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Viale Aldo Moro, 32",
+        "postalCode": "24054",
+        "addressLocality": "Calcio",
+        "addressRegion": "BG",
+        "addressCountry": "IT"
+      },
+      "telephone": "+39 380 434 5469",
+      "email": "spidicostruzionisrl@gmail.com",
+      "vatID": "IT04352010161",
+      "taxID": "04352010161"
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -893,9 +939,9 @@
     <div class="nav-container">
       <a href="spidi-costruzioni.html" class="logo-container">
         <img src="LOGO.png" alt="Icona Spidi Costruzioni" class="logo-icon">
-        <h1 class="logo-text">
+        <div class="logo-text">
           SPIDI COSTRUZIONI<span class="srl">SRL</span>
-        </h1>
+        </div>
       </a>
 
       <!-- Gruppo di destra: Menu + Bottone CTA -->
@@ -966,7 +1012,7 @@
         <span class="breadcrumb-current">Spazi Commerciali</span>
       </nav>
       
-      <h2 class="detail-hero-title">Spazi Commerciali</h2>
+      <h1 class="detail-hero-title">Spazi Commerciali</h1>
       <p class="detail-hero-subtitle">Realizzazione e allestimento su misura di uffici, showroom, negozi e strutture aziendali sul territorio lombardo.</p>
     </div>
   </section>
@@ -1107,7 +1153,7 @@
 
   <script>
     // Inizializzazione Lenis
-    const lenis = new Lenis({
+    const lenis = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? null : new Lenis({
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       direction: 'vertical',
@@ -1116,7 +1162,7 @@
     });
 
     function raf(time) {
-      lenis.raf(time);
+      if (lenis) lenis.raf(time);
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
