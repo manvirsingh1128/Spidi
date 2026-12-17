@@ -1,0 +1,104 @@
+/* Pulsante flottante per cambiare lingua: angoli netti e bianco/nero come i bottoni del sito */
+.lingua {
+  position: fixed;
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  z-index: 9000; /* sotto il menu mobile e le foto a tutto schermo */
+  font-family: 'Google Sans Flex', 'Inter', sans-serif;
+}
+
+.lingua-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 16px;
+  background-color: #FFFFFF;
+  color: #121210;
+  border: 1.5px solid #121210;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lingua-btn:hover,
+.lingua-btn[aria-expanded="true"] {
+  background-color: #121210;
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.lingua button:focus-visible {
+  outline: 2px solid #121210;
+  outline-offset: 2px;
+}
+
+.lingua-menu {
+  position: absolute;
+  right: 0;
+  bottom: 60px;
+  width: min(340px, calc(100vw - 40px));
+  max-height: calc(100vh - 170px);
+  max-height: calc(100dvh - 170px);
+  overflow-y: auto;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+  border: 1.5px solid #121210;
+}
+
+.lingua-menu[hidden],
+.lingua-avviso[hidden] {
+  display: none;
+}
+
+.lingua-titolo {
+  margin: 0 0 14px 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  color: #121210;
+}
+
+.lingua-lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lingua-lista button {
+  min-height: 44px;
+  padding: 8px;
+  background-color: #F4F4F1;
+  color: #121210;
+  border: 1.5px solid transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.lingua-lista button:hover {
+  border-color: #121210;
+}
+
+.lingua-lista button[aria-pressed="true"] {
+  background-color: #121210;
+  color: #FFFFFF;
+}
+
+/* Avviso sulle pagine con parti solo in italiano */
+.lingua-avviso {
+  position: relative;
+  z-index: 10;
+  margin: 0;
+  padding: 16px 24px;
+  background-color: #F4F4F1;
+  color: #121210;
+  text-align: center;
+  font-family: 'Google Sans Flex', 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
