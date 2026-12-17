@@ -8,7 +8,7 @@
   ];
   const AVVISO = 'Il resto di questa pagina è disponibile solo in italiano. Per informazioni chiamaci al 380 434 5469.';
   // pagine con parti non ancora tradotte: qui compare l'avviso
-  const PARZIALI = /(residenziale|commerciale|gdo|privacy|termini)(\.html)?$/;
+  const PARZIALI = /(privacy|termini)(\.html)?$/;
 
   const pulisci = (s) => s.replace(/\s+/g, ' ').trim();
   const righe = async (codice) => {
@@ -84,6 +84,11 @@
     rotanti.forEach(({ e, testo }) => { e.dataset.text = traduci(testo) || testo; });
 
     document.documentElement.lang = codice;
+    // etichette delle tabelle su telefono, scritte nel CSS
+    ['Specifica', 'Vantaggio'].forEach((v) => {
+      const e = tr.get(`${v}:`) || `${v}:`;
+      document.documentElement.style.setProperty(`--${v.toLowerCase()}`, JSON.stringify(`${e} `));
+    });
     const titolo = tr.get('Cambia lingua') || 'Cambia lingua';
     box.querySelector('.lingua-titolo').textContent = titolo;
     btn.setAttribute('aria-label', titolo);
